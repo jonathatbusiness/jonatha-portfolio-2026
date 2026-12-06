@@ -941,7 +941,17 @@ const remainingPt: Project[] = [
   },
 ];
 
-export const projectsPtAll = [...projectsPt, ...remainingPt];
+const businessAnalysisPerspectivesPt: Record<string, string> = {
+  discerenow: "Este projeto explora uma oportunidade de melhoria na produção de aprendizagem digital: reduzir a reinterpretação manual de documentos Word estruturados. Minha contribuição conecta definição de produto, regras de transformação de conteúdo, desenho de solução e um fluxo proposto de Word para SCORM/Web. O produto permanece em desenvolvimento.",
+  "jonjobs-h2": "Este produto demonstra como traduzo um problema dos usuários em uma solução digital, estruturo a jornada de candidatura e aprimoro o produto a partir de feedback e comportamento observado. Combina definição de requisitos, experiência do usuário e melhoria contínua do produto.",
+  "ai-at-work-think-before-you-prompt": "Esta experiência de aprendizagem demonstra como questões técnicas e organizacionais podem ser traduzidas em orientações acessíveis para o uso responsável de tecnologia. O foco está na comunicação, na tomada de decisão prática e na capacitação dos usuários.",
+  "canteiro-de-ideias": "Este projeto demonstra como comunicação e aprendizagem podem apoiar uma iniciativa organizacional, tornando seu propósito e o processo de participação mais claros para os colaboradores.",
+};
+
+export const projectsPtAll = [...projectsPt, ...remainingPt].map((project) => ({
+  ...project,
+  relevanceToBusinessAnalysis: businessAnalysisPerspectivesPt[project.slug],
+}));
 
 const roleTranslations: Record<string, string> = {
   "Desenvolvedor Storyline": "Storyline Developer",
@@ -1073,6 +1083,7 @@ export const projectsEn: Project[] = projectsPtAll.map((project) => ({
     alt: translateAlt(project.slug, item.alt),
   })),
   content: translateContent(project.slug),
+  relevanceToBusinessAnalysis: translateBusinessAnalysisPerspective(project.slug),
   seo: {
     title: `${project.title} — Case Study | Jonatha Teixeira`,
     description: translateCard(
@@ -1081,6 +1092,16 @@ export const projectsEn: Project[] = projectsPtAll.map((project) => ({
     ),
   },
 }));
+
+function translateBusinessAnalysisPerspective(slug: string) {
+  const perspectives: Record<string, string> = {
+    discerenow: "This project explores a process improvement opportunity in digital learning production: reducing the manual reinterpretation of structured Word documents. My contribution connects product definition, content transformation rules, solution design and a proposed Word-to-SCORM/Web workflow. The product remains in development.",
+    "jonjobs-h2": "This product illustrates how I translate a user problem into a digital solution, structure the application journey and refine the product through feedback and observed behaviour. It combines requirements definition, user experience and ongoing product improvement.",
+    "ai-at-work-think-before-you-prompt": "This learning experience demonstrates how technical and organisational concerns can be translated into accessible guidance for responsible technology use. The emphasis is on communication, practical decision-making and user enablement.",
+    "canteiro-de-ideias": "This project demonstrates how communication and learning can support an organisational initiative by making its purpose and participation process clearer to employees.",
+  };
+  return perspectives[slug];
+}
 
 function translateList(
   items: string[],

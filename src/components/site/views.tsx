@@ -14,12 +14,15 @@ import {
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import {
   areaColors,
+  featuredProjectSlugs,
   getContent,
   getExpertise,
   getProject,
   localizedPath,
+  professionalPillarColors,
   type AreaId,
   type Locale,
+  type Project,
 } from "@/lib/content";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -50,7 +53,37 @@ function PageFrame({
       <Header locale={locale} path={path} />
       <main className="route-content flex-1">{children}</main>
       <Footer locale={locale} />
+      {path === "/" || path === "/about" ? <ProfileJsonLd locale={locale} /> : null}
     </>
+  );
+}
+
+function ProfileJsonLd({ locale }: Readonly<{ locale: Locale }>) {
+  const isPortuguese = locale === "pt-br";
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      "@id": "https://jonatha-teixeira-portfolio.vercel.app/#person",
+      name: "Jonatha Teixeira",
+      url: isPortuguese
+        ? "https://jonatha-teixeira-portfolio.vercel.app/pt-br"
+        : "https://jonatha-teixeira-portfolio.vercel.app/",
+      jobTitle: isPortuguese ? "Analista de Negócios" : "Business Analyst",
+      description: isPortuguese
+        ? "Analista de Negócios com atuação em transformação digital, gestão de mudanças, adoção de sistemas corporativos e melhoria de processos."
+        : "Business Analyst focused on digital transformation, change enablement, enterprise systems adoption and process improvement.",
+      worksFor: { "@type": "Organization", name: "Tata Consultancy Services" },
+      sameAs: ["https://www.linkedin.com/in/jonatha-l-teixeira-jlt/"],
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
   );
 }
 
@@ -102,6 +135,29 @@ function ExpertiseCards({ locale }: Readonly<{ locale: Locale }>) {
           <span className="mt-auto inline-block pt-6 font-semibold text-[var(--area-color)]">
             {item.cta}
           </span>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function ProfessionalPillarCards({ locale }: Readonly<{ locale: Locale }>) {
+  const content = getContent(locale);
+
+  return (
+    <div className="grid gap-12 pt-12 lg:grid-cols-3">
+      {content.professionalPillars.map((item, index) => (
+        <article
+          className="relative flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-warm-white)] px-6 pb-7 pt-10"
+          key={item.id}
+        >
+          <span className="text-sm font-semibold" style={{ color: professionalPillarColors[item.id] }}>
+            0{index + 1}
+          </span>
+          <h3 className="mt-4 text-xl font-semibold text-[var(--color-graphite)]">
+            {item.title}
+          </h3>
+          <p className="mt-5 leading-7 text-[var(--color-muted)]">{item.description}</p>
         </article>
       ))}
     </div>
@@ -245,7 +301,12 @@ function ProjectGrid({
   const sourceProjects = area
     ? content.projects.filter((project) => project.area === area)
     : content.projects;
-  const projects = limit ? sourceProjects.slice(0, limit) : sourceProjects;
+  const orderedProjects = area
+    ? sourceProjects
+    : featuredProjectSlugs
+        .map((slug) => sourceProjects.find((project) => project.slug === slug))
+        .filter((project): project is Project => Boolean(project));
+  const projects = limit ? orderedProjects.slice(0, limit) : sourceProjects;
   const areaLabels = Object.fromEntries(
     content.expertise.map((item) => [item.id, item.title]),
   ) as Record<AreaId, string>;
@@ -317,11 +378,11 @@ export function HomeView({ locale }: Readonly<{ locale: Locale }>) {
               {content.home.hero.availability}
             </p>
           </div>
-          <div className="hero-panel relative grid gap-4 rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-linen)] p-4 sm:p-6 lg:min-h-[380px] lg:p-0">
-            <div className="hidden lg:absolute lg:inset-0 lg:block lg:rounded-[2rem] lg:border lg:border-[var(--color-border)] lg:bg-[var(--color-linen)]" />
-            <div className="hidden lg:absolute lg:left-8 lg:right-8 lg:top-8 lg:block lg:h-px lg:bg-[var(--color-accent)]" />
-            <div className="relative grid gap-4 lg:absolute lg:bottom-8 lg:left-8 lg:right-8">
-              {content.expertise.map((item, index) => (
+          <div className="hero-panel relative grid gap-4 rounded-[2rem] p-4 sm:p-6 lg:min-h-[324px] lg:p-0">
+            <div className="absolute left-0 right-0 top-1/2 z-0 h-[calc(100%_-_180px)] -translate-y-1/2 rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-linen)] lg:hidden" />
+            <div className="absolute inset-0 z-0 hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-linen)] lg:block" />
+            <div className="relative z-10 grid gap-4 lg:absolute lg:left-8 lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
+              {content.professionalPillars.map((item, index) => (
                 <Link
                   className="hero-card grid grid-cols-[auto_1fr] gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--color-accent)]"
                   href={localizedPath(locale, "/about#areas")}
@@ -330,7 +391,7 @@ export function HomeView({ locale }: Readonly<{ locale: Locale }>) {
                 >
                   <span
                     className="text-sm font-semibold"
-                    style={{ color: areaColors[item.id] }}
+                    style={{ color: professionalPillarColors[item.id] }}
                   >
                     0{index + 1}
                   </span>
@@ -558,7 +619,7 @@ export function AboutView({ locale }: Readonly<{ locale: Locale }>) {
       <PageHero
         locale={locale}
         page={page}
-        imageSrc="/jonatha-teixeira.webp"
+        imageSrc="/profile.png"
         imageAlt="Jonatha Teixeira"
       />
       <Section>
@@ -585,10 +646,10 @@ export function AboutView({ locale }: Readonly<{ locale: Locale }>) {
       </Section>
       <Section className="bg-[var(--color-linen)]">
         <Container>
-          <div className="mb-12">
+          <div className="mb-12" id="areas">
             <SectionHeading {...content.home.expertise} />
           </div>
-          <ExpertiseCards locale={locale} />
+          <ProfessionalPillarCards locale={locale} />
         </Container>
       </Section>
       <Section>
@@ -612,6 +673,30 @@ export function AboutView({ locale }: Readonly<{ locale: Locale }>) {
                       className="rounded-lg bg-[var(--color-linen)] px-3 py-2 text-sm text-[var(--color-muted)]"
                       key={item}
                     >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+      <Section className="bg-[var(--color-linen)]">
+        <Container>
+          <div className="mb-12">
+            <SectionHeading {...content.home.tools} />
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {content.home.tools.groups.map((group, index) => (
+              <article className="border-t border-[var(--color-border)] pt-6" key={group.title}>
+                <AboutIcon index={index + 1} />
+                <h3 className="mt-4 text-2xl font-semibold text-[var(--color-graphite)]">
+                  {group.title}
+                </h3>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li className="rounded-lg bg-[var(--color-paper)] px-3 py-2 text-sm text-[var(--color-muted)]" key={item}>
                       {item}
                     </li>
                   ))}
@@ -863,6 +948,20 @@ export function ProjectView({
           )}
         </Container>
       </Section>
+      {project.relevanceToBusinessAnalysis ? (
+        <Section>
+          <Container className="max-w-4xl">
+            <CaseBlock
+              title={
+                locale === "en"
+                  ? "Business analysis perspective"
+                  : "Perspectiva de análise de negócios"
+              }
+              paragraphs={[project.relevanceToBusinessAnalysis]}
+            />
+          </Container>
+        </Section>
+      ) : null}
       {project.slug === "ai-at-work-think-before-you-prompt" ? (
         <Section>
           <Container>

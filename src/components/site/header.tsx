@@ -130,7 +130,13 @@ function MobileContactLink({
   onNavigate: () => void;
 }>) {
   return (
-    <a className="inline-flex items-center gap-3 transition-colors hover:text-[var(--color-accent)]" href={href} onClick={onNavigate}>
+    <a
+      className="inline-flex items-center gap-3 transition-colors hover:text-[var(--color-accent)]"
+      href={href}
+      onClick={onNavigate}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+    >
       <span className="text-lg text-[var(--color-navy)]" aria-hidden="true">
         {icon}
       </span>

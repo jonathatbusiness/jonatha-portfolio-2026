@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
-const siteUrl = "https://jonatha-teixeira-portfolio.vercel.app";
 const googleAnalyticsId = "G-0WP6QHSBFP";
 
 const inter = Inter({
@@ -24,17 +24,13 @@ export const metadata: Metadata = {
   authors: [{ name: "Jonatha Teixeira", url: siteUrl }],
   category: "portfolio",
   title: {
-    default: "Jonatha Teixeira — Multidisciplinary Designer",
+    default: "Jonatha Teixeira — Business Analyst & Digital Transformation",
     template: "%s | Jonatha Teixeira",
   },
   description:
-    "Portfolio of Jonatha Teixeira, a multidisciplinary designer working across Instructional Design, Visual Design and digital products with technology and AI-assisted workflows.",
+    "Business Analyst focused on digital transformation, change enablement, enterprise systems adoption and process improvement. Explore my experience and projects.",
   alternates: {
     canonical: "/",
-    languages: {
-      en: "/",
-      "pt-BR": "/pt-br",
-    },
   },
   icons: {
     icon: [
@@ -73,12 +69,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Jonatha Teixeira — Multidisciplinary Designer",
-    description:
-      "Digital experiences across learning, visual communication and digital products.",
+    title: "Jonatha Teixeira — Business Analyst & Digital Transformation",
+    description: "Business Analyst focused on digital transformation, change enablement, enterprise systems adoption and process improvement. Explore my experience and projects.",
     url: "/",
     siteName: "Jonatha Teixeira Portfolio",
-    locale: "en_US",
+    locale: "en_GB",
     alternateLocale: ["pt_BR"],
     type: "website",
     images: [
@@ -86,15 +81,14 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Jonatha Teixeira — Multidisciplinary Designer",
+        alt: "Jonatha Teixeira — Business Analyst",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jonatha Teixeira — Multidisciplinary Designer",
-    description:
-      "Digital experiences across learning, visual communication and digital products.",
+    title: "Jonatha Teixeira — Business Analyst & Digital Transformation",
+    description: "Business Analyst focused on digital transformation, change enablement, enterprise systems adoption and process improvement.",
     images: ["/og-image.png"],
   },
 };

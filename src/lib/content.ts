@@ -2,6 +2,10 @@ import { projectsEn, projectsPtAll } from "./projects";
 
 export type Locale = "en" | "pt-br";
 export type AreaId = "instructional-design" | "visual-design" | "digital-products";
+export type ProfessionalPillarId =
+  | "business-analysis"
+  | "change-enablement"
+  | "process-improvement";
 
 export const locales = ["en", "pt-br"] as const;
 
@@ -14,6 +18,19 @@ export const areaColors: Record<AreaId, string> = {
   "instructional-design": "#6E8F3D",
   "visual-design": "#6B3C44",
   "digital-products": "#23395B",
+};
+
+export const professionalPillarColors: Record<ProfessionalPillarId, string> = {
+  "business-analysis": areaColors["digital-products"],
+  "change-enablement": areaColors["instructional-design"],
+  "process-improvement": areaColors["visual-design"],
+};
+
+type ProfessionalPillar = {
+  id: ProfessionalPillarId;
+  title: string;
+  short: string;
+  description: string;
 };
 
 type NavItem = {
@@ -83,11 +100,19 @@ export type Project = {
   links?: ProjectLink[];
   content?: ProjectContent;
   outcome?: string;
+  relevanceToBusinessAnalysis?: string;
   seo?: {
     title: string;
     description: string;
   };
 };
+
+export const featuredProjectSlugs = [
+  "discerenow",
+  "jonjobs-h2",
+  "ai-at-work-think-before-you-prompt",
+  "canteiro-de-ideias",
+] as const;
 
 type Content = {
   lang: string;
@@ -123,6 +148,7 @@ type Content = {
     selected: SectionCopy;
     about: SectionCopy & { paragraphs: string[]; cta: string };
     skills: SectionCopy & { groups: { title: string; items: string[] }[] };
+    tools: SectionCopy & { groups: { title: string; items: string[] }[] };
     experience: SectionCopy & { items: { company: string; role: string; period: string }[]; cta: string };
     contact: {
       title: string;
@@ -157,6 +183,7 @@ type Content = {
     availability: string;
     columns: { title: string; links: NavItem[] }[];
   };
+  professionalPillars: ProfessionalPillar[];
   expertise: Expertise[];
   projects: Project[];
 };
@@ -347,14 +374,26 @@ const portugueseExpertise: Expertise[] = [
   },
 ];
 
+const professionalPillarsEn: ProfessionalPillar[] = [
+  { id: "business-analysis", title: "Business Analysis", short: "Understanding business needs, clarifying requirements and aligning stakeholders around practical solutions.", description: "Understanding business needs, clarifying requirements and aligning stakeholders around practical solutions." },
+  { id: "change-enablement", title: "Digital Transformation & Change Enablement", short: "Supporting organisational change and helping users adopt enterprise systems and new processes.", description: "Supporting organisational change and helping users adopt enterprise systems and new processes." },
+  { id: "process-improvement", title: "Process Improvement & Innovation", short: "Identifying operational challenges and exploring more efficient workflows, automation and digital solutions.", description: "Identifying operational challenges and exploring more efficient workflows, automation and digital solutions." },
+];
+
+const professionalPillarsPtBr: ProfessionalPillar[] = [
+  { id: "business-analysis", title: "Análise de Negócios", short: "Compreensão de necessidades de negócio, esclarecimento de requisitos e alinhamento de stakeholders em torno de soluções práticas.", description: "Compreensão de necessidades de negócio, esclarecimento de requisitos e alinhamento de stakeholders em torno de soluções práticas." },
+  { id: "change-enablement", title: "Transformação Digital e Gestão de Mudanças", short: "Apoio à mudança organizacional e à adoção de sistemas corporativos e novos processos pelos usuários.", description: "Apoio à mudança organizacional e à adoção de sistemas corporativos e novos processos pelos usuários." },
+  { id: "process-improvement", title: "Melhoria de Processos e Inovação", short: "Identificação de desafios operacionais e desenvolvimento de alternativas para fluxos mais eficientes, automação e soluções digitais.", description: "Identificação de desafios operacionais e desenvolvimento de alternativas para fluxos mais eficientes, automação e soluções digitais." },
+];
+
 export const content: Record<Locale, Content> = {
   en: {
     lang: "en",
     basePath: "",
     meta: {
-      title: "Jonatha Teixeira — Multidisciplinary Designer",
+      title: "Jonatha Teixeira — Business Analyst & Digital Transformation",
       description:
-        "Portfolio of Jonatha Teixeira, a multidisciplinary designer working across Instructional Design, Visual Design and digital products with technology and AI-assisted workflows.",
+        "Business Analyst focused on digital transformation, change enablement, enterprise systems adoption and process improvement. Explore my experience and projects.",
     },
     nav: [
       { label: "Work", href: "/work" },
@@ -366,8 +405,8 @@ export const content: Record<Locale, Content> = {
       close: "Close",
       language: "Language",
       letsTalk: "Let's talk",
-      viewProjects: "View projects",
-      viewExperience: "More about me",
+      viewProjects: "Explore my work",
+      viewExperience: "Professional background",
       allProjects: "View all projects",
       all: "All",
       caseStudy: "Case study",
@@ -377,41 +416,54 @@ export const content: Record<Locale, Content> = {
     },
     home: {
       hero: {
-        eyebrow: "Multidisciplinary designer",
-        title: "I turn ideas into clear, useful and well-built digital experiences.",
-        text: "I work at the intersection of learning, visual communication and digital products, using design, technology and artificial intelligence to turn problems into solutions people can understand and use.",
-        availability: "Available for remote and international opportunities.",
+        eyebrow: "Business Analyst",
+        title: "Bridging business, people and technology.",
+        text: "I help organisations translate complex business needs into practical solutions, supporting digital transformation, enterprise systems adoption and continuous process improvement.",
+        availability: "Based in Brazil · Open to remote and international opportunities.",
       },
       featured: {
-        eyebrow: "Featured projects",
-        title: "Selected work showing how I think, design and build solutions.",
-        text: "A selection of learning, visual design and digital product projects. Each case presents context, decisions, my role and the achieved result.",
-        cta: "View all projects",
+        eyebrow: "Selected case studies",
+        title: "From business challenges to practical solutions.",
+        text: "Selected projects demonstrating how I understand problems, make decisions and develop solutions across enterprise learning, digital products and communication.",
+        cta: "View full portfolio",
       },
       expertise: {
-        eyebrow: "Areas of expertise",
-        title: "One way of thinking, applied to different kinds of experience.",
-        text: "My work combines visual thinking, structure, technology and attention to user experience. Tools change with each project, but the objective remains the same: make information, products and interactions clearer, more useful and more efficient.",
+        eyebrow: "Core expertise",
+        title: "Analysis, change and technology working together.",
+        text: "My approach combines business analysis, change enablement and process improvement, supported by hands-on experience in design and technology.",
       },
       selected: {
-        eyebrow: "Other work",
-        title: "Projects built across different contexts, formats and levels of complexity.",
-        text: "Not every project needs to become a large case. This selection keeps relevant work organized by specialty and by the kind of problem solved.",
+        eyebrow: "Additional portfolio",
+        title: "A multidisciplinary background in practice.",
+        text: "Explore additional work in instructional design, visual communication and digital products.",
       },
       about: {
-        eyebrow: "About me",
-        title: "Design, technology and learning have always been part of the same path.",
+        eyebrow: "Professional overview",
+        title: "Understanding the problem before designing the solution.",
         text: "",
         paragraphs: [
-          "I am a multidisciplinary designer with experience in visual design, learning content development and digital product creation. My background in technology and corporate projects expanded my ability to connect business needs, user experience and visual execution.",
-          "I like to understand the problem before choosing the tool. In some projects, the best solution is an interactive course. In others, it is an interface, a visual system, an automation or a web application.",
+          "I am a Business Analyst working at the intersection of enterprise technology, organisational change and user adoption. My work involves clarifying business needs, defining the scope of enablement solutions, assessing change impacts and aligning stakeholders throughout delivery.",
+          "My background in instructional design, visual communication and digital product development helps me connect operational requirements with technical feasibility and user experience. Whether the answer is a clearer process, a learning solution or an automation tool, I focus on what the problem actually requires.",
         ],
-        cta: "More about me",
+        cta: "Explore my professional background",
       },
       skills: {
-        eyebrow: "Skills and tools",
-        title: "Tools are part of the process, not the starting point.",
-        text: "I choose technologies and methods according to the problem, audience and expected result.",
+        eyebrow: "Skills and capabilities",
+        title: "Capabilities that connect business needs with delivery.",
+        text: "My core capabilities are supported by hands-on experience with enterprise systems, learning technologies, design and software development.",
+        groups: [
+          { title: "Business Analysis", items: ["Business needs analysis", "Requirements elicitation", "Requirements analysis and validation", "Scope definition and management", "Business process analysis and documentation", "Decision support"] },
+          { title: "Stakeholders & Delivery", items: ["Stakeholder alignment", "Cross-functional collaboration", "Negotiation", "Delivery planning and coordination", "Dependency management", "Risk identification", "Quality assurance"] },
+          { title: "Digital Transformation & Change Enablement", items: ["Change impact analysis for enablement deliverables", "Enterprise systems adoption", "End-user enablement", "ERP business processes", "Technical communication", "Knowledge transfer"] },
+          { title: "Process Improvement & Automation", items: ["Systems thinking", "Workflow analysis", "Process standardisation", "Business rules", "Process automation", "Continuous improvement"] },
+          { title: "Product & Technology", items: ["Product discovery", "User journey design", "UX/UI", "Prototyping", "Product analytics", "Software development", "AI-assisted development"] },
+          { title: "Learning & Communication", items: ["Instructional design", "Learning experience design", "Process documentation", "Performance support", "Visual communication", "Information architecture"] },
+        ],
+      },
+      tools: {
+        eyebrow: "Tools and technologies",
+        title: "Practical technical toolkit",
+        text: "Tools I use according to the needs of each project.",
         groups: [
           { title: "Learning & Instructional Design", items: ["Storyline 360", "Rise 360", "SCORM", "Enable Now", "Genially", "Scripting", "Content architecture", "Learning Experience Design"] },
           { title: "Visual & Interaction Design", items: ["Figma", "Photoshop", "Illustrator", "After Effects", "Camtasia", "Interface design", "Graphic design", "Prototyping"] },
@@ -420,58 +472,60 @@ export const content: Record<Locale, Content> = {
         ],
       },
       experience: {
-        eyebrow: "Experience",
-        title: "Experience in design, learning and technology projects.",
-        text: "My path includes visual creation, digital content development, corporate projects and solutions for different audiences and contexts.",
+        eyebrow: "Professional experience",
+        title: "A career connecting business, learning and technology.",
+        text: "My experience combines enterprise transformation, corporate learning, visual communication and digital solutions.",
         items: [
-          { company: "Tata Consultancy Services", role: "Instructional Designer & Graphic Designer", period: "01/2024 — present" },
+          { company: "Tata Consultancy Services", role: "Business Analyst — Digital Transformation & Change Enablement", period: "01/2024 — present" },
           { company: "Plural Desenvolvimento de Web", role: "Graphic Designer & Instructional Designer", period: "03/2021 — 12/2023" },
           { company: "Nova Concursos", role: "Graphic Designer and Marketing Assistant", period: "02/2018 — 03/2020" },
         ],
         cta: "View full experience",
       },
       contact: {
-        title: "Have an opportunity, a project or a problem that needs a clearer solution?",
-        text: "I am available to discuss opportunities in instructional design, visual design, digital products and projects that combine design, technology and artificial intelligence.",
-        primary: "Send a message",
+        title: "Let's discuss your next transformation initiative.",
+        text: "I am open to professional opportunities in business analysis, digital transformation, change enablement and process improvement, including remote and international roles.",
+        primary: "Get in touch",
         secondary: "View LinkedIn",
       },
     },
     pages: {
       work: {
         eyebrow: "Portfolio",
-        title: "Projects in learning, visual communication and digital products.",
-        text: "This selection brings together interactive experiences, visual systems, videos and digital products. Each project presents the context, my role, the decisions made and the solution built.",
+        title: "Selected projects across business, learning and technology.",
+        text: "Explore digital products, learning solutions and visual communication projects. Each case presents the context, my contribution, the decisions made and the solution developed.",
       },
       expertise: {
         eyebrow: "Expertise",
-        title: "Three areas connected by one way of solving problems.",
-        text: "My work developed in different contexts, but it always starts from the same base: organize information, understand people, build a clear direction and turn ideas into usable experiences.",
+        title: "A multidisciplinary approach to solving business challenges.",
+        text: "Business analysis, change enablement and process improvement are supported by practical experience in learning, design and digital products.",
       },
       about: {
         eyebrow: "About me",
-        title: "A design professional who also learned to think like someone from technology.",
+        title: "A Business Analyst with a multidisciplinary background and a systems-oriented approach.",
         text: "",
         paragraphs: [
-          "My path started in visual design and evolved into learning, technology and digital product projects. Over time, I realized these areas were not disconnected.",
-          "Today, I work in a multidisciplinary way. I can develop a learning experience, structure visual communication, design an interface or build a web application. The format depends on the need; the way of thinking remains consistent.",
-          "My education in Systems Analysis and Development, Instructional Design and Project Management complements practical experience in visual design, e-learning, corporate content and digital solutions.",
+          "I work across business analysis, digital transformation and organisational change, translating business needs into practical solutions that support enterprise processes and technology adoption.",
+          "In my current role, I collaborate with business stakeholders, product owners and functional specialists to clarify requirements, define the scope of user enablement deliverables, assess the impact of changes, manage dependencies and coordinate delivery. I focus on understanding the operational context before committing to a solution or a timeline.",
+          "My experience in instructional design, visual communication and software development allows me to approach problems from different perspectives. I can evaluate how a business decision affects users, documentation, production workflows and technical constraints, and explore ways to reduce rework and improve efficiency.",
+          "Alongside my corporate work, I develop digital products and automation tools. These projects give me practical experience in defining business rules, structuring user journeys, prototyping solutions and refining them through feedback and available data.",
         ],
-        education: ["Technology degree in Systems Analysis and Development — UNINOVE", "Postgraduate degree in Instructional Design — UNOPAR", "MBA in Project Management"],
+        education: ["Undergraduate technology degree in Systems Analysis and Development — UNINOVE", "Postgraduate qualification in Instructional Design — UNOPAR", "Postgraduate qualification in Project Management (Brazilian MBA programme)", "Bachelor's degree in Software Engineering — expected completion in 2030"],
         principles: [
-          { title: "Clarity before complexity", text: "A good solution does not need to look complicated to demonstrate value." },
-          { title: "The tool comes after the problem", text: "I do not start by choosing technology or format. First, I try to understand what needs to be solved." },
-          { title: "Design must serve a function", text: "Aesthetics, content and interaction should work together to guide the experience." },
-          { title: "AI accelerates, but does not replace decisions", text: "I use artificial intelligence to explore, build and automate, while remaining responsible for choices and results." },
-          { title: "Versatility with direction", text: "Working across areas does not mean treating everything the same way. Each project requires depth, context and its own criteria." },
+          { title: "Understand before acting", text: "I investigate needs, constraints and dependencies before committing to a solution." },
+          { title: "Think beyond individual tasks", text: "I consider how changes affect people, processes and downstream deliverables." },
+          { title: "Make decisions with context", text: "I bring together evidence, stakeholder perspectives and operational constraints to support informed decisions." },
+          { title: "Choose the solution after the problem", text: "Format and technology should follow the actual business need." },
+          { title: "Improve without compromising quality", text: "I look for ways to reduce rework and simplify workflows while preserving accuracy and consistency." },
+          { title: "Use AI with accountability", text: "I use AI to explore, prototype and automate, while remaining responsible for decisions and validation." },
         ],
         experience: [
           {
             company: "Tata Consultancy Services",
-            role: "Instructional Designer & Graphic Designer",
+            role: "Business Analyst — Digital Transformation & Change Enablement",
             period: "01/2024 — present",
-            text: "Designed visual materials for corporate training programs, including presentations, infographics, icons, diagrams, UI elements and assets for SAP S/4HANA learning experiences. Collaborated with instructional designers, SMEs, business analysts and stakeholders while using AI tools to support ideation, content structure and workflow efficiency.",
-            tools: ["Adobe Illustrator", "Photoshop", "Premiere", "Figma", "PowerPoint", "Microsoft Office", "Microsoft Teams", "ChatGPT", "Claude", "Gemini"],
+            text: "I support enterprise transformation and organisational change initiatives at Tata Consultancy Services (TCS), working with Petrobras as a client in the context of SAP business processes and end-user enablement. My work includes requirements elicitation and validation for enablement solutions, scope definition, analysis of change impacts on deliverables, stakeholder alignment, delivery planning, dependency management and quality assurance. I collaborate with product owners, business stakeholders and functional specialists to translate operational processes into clear, validated learning and performance support materials. I also identify opportunities for workflow improvement, standardisation and automation to reduce manual effort and improve consistency.",
+            tools: ["Adobe Illustrator", "Photoshop", "Premiere", "Figma", "PowerPoint", "Microsoft Office", "Microsoft Teams", "SAP S/4HANA", "Articulate Rise", "ChatGPT", "Claude", "Gemini"],
           },
           {
             company: "Plural Desenvolvimento de Web Ltda",
@@ -493,25 +547,26 @@ export const content: Record<Locale, Content> = {
       },
       contact: {
         eyebrow: "Contact",
-        title: "Let's talk about an opportunity, a project or an idea.",
-        text: "I am available for remote and international opportunities, instructional design, visual design, digital products and work that combines design, technology and artificial intelligence.",
+        title: "Let's talk about professional opportunities.",
+        text: "I welcome conversations about business analysis, enterprise technology adoption and digital transformation, as well as opportunities where my multidisciplinary background can add value.",
         channels: ["WhatsApp: +55 35 99272-0543", "Email: jonatha.teixeira.business@gmail.com", "LinkedIn: linkedin.com/in/jonatha-l-teixeira-jlt"],
         fields: ["Name", "Email", "Company", "Subject", "Message"],
-        subjects: ["Professional opportunity", "Instructional Design", "Visual Design", "Website or application", "Other project"],
+        subjects: ["Professional opportunity", "Business analysis", "Digital transformation", "Process improvement and automation", "Other enquiry"],
       },
     },
     footer: {
-      title: "Have an opportunity, a project or an idea in mind?",
+      title: "Have a business challenge or professional opportunity in mind?",
       text: "Let's build something useful.",
       button: "Start a conversation",
-      signature: "Multidisciplinary designer creating digital experiences across learning, visual communication and digital products.",
+      signature: "Business Analyst working across digital transformation, change enablement and enterprise systems adoption.",
       location: "Brazil",
-      availability: "Available for remote and international opportunities",
+      availability: "Open to remote and international opportunities",
       columns: [
         { title: "Navigation", links: [{ label: "Work", href: "/work" }, { label: "About", href: "/about" }, { label: "Contact", href: "/#contact" }] },
         { title: "Connections", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "Email", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
       ],
     },
+    professionalPillars: professionalPillarsEn,
     expertise: englishExpertise,
     projects: projectsEn,
   },
@@ -519,9 +574,9 @@ export const content: Record<Locale, Content> = {
     lang: "pt-BR",
     basePath: "/pt-br",
     meta: {
-      title: "Jonatha Teixeira — Designer Multidisciplinar",
+      title: "Jonatha Teixeira — Analista de Negócios e Transformação Digital",
       description:
-        "Portfólio de Jonatha Teixeira, designer multidisciplinar com experiência em design instrucional, design visual e criação de sites e produtos digitais com tecnologia e inteligência artificial.",
+        "Analista de Negócios com atuação em transformação digital, gestão de mudanças, adoção de sistemas corporativos e melhoria de processos.",
     },
     nav: [
       { label: "Projetos", href: "/pt-br/work" },
@@ -533,8 +588,8 @@ export const content: Record<Locale, Content> = {
       close: "Fechar",
       language: "Idioma",
       letsTalk: "Vamos conversar",
-      viewProjects: "Ver projetos",
-      viewExperience: "Saber mais sobre mim",
+      viewProjects: "Explorar meus projetos",
+      viewExperience: "Trajetória profissional",
       allProjects: "Ver todos os projetos",
       all: "Todos",
       caseStudy: "Estudo de caso",
@@ -544,41 +599,54 @@ export const content: Record<Locale, Content> = {
     },
     home: {
       hero: {
-        eyebrow: "Designer multidisciplinar",
-        title: "Eu transformo ideias em experiências digitais claras, úteis e bem construídas.",
-        text: "Trabalho na interseção entre aprendizagem, comunicação visual e produtos digitais, usando design, tecnologia e inteligência artificial para transformar problemas em soluções que as pessoas conseguem entender e utilizar.",
-        availability: "Disponível para oportunidades remotas e internacionais.",
+        eyebrow: "Analista de Negócios",
+        title: "Conectando negócios, pessoas e tecnologia.",
+        text: "Ajudo organizações a transformar necessidades complexas de negócio em soluções práticas, apoiando a transformação digital, a adoção de sistemas corporativos e a melhoria contínua de processos.",
+        availability: "No Brasil · Aberto a oportunidades remotas e internacionais.",
       },
       featured: {
-        eyebrow: "Projetos em destaque",
-        title: "Trabalhos selecionados que mostram como penso, projeto e construo soluções.",
-        text: "Uma seleção de projetos em aprendizagem, design visual e produtos digitais. Cada estudo de caso apresenta o contexto, as decisões tomadas, meu papel e o resultado alcançado.",
-        cta: "Ver todos os projetos",
+        eyebrow: "Estudos de caso em destaque",
+        title: "De desafios de negócio a soluções práticas.",
+        text: "Projetos selecionados que demonstram como compreendo problemas, tomo decisões e desenvolvo soluções em aprendizagem corporativa, produtos digitais e comunicação.",
+        cta: "Ver portfólio completo",
       },
       expertise: {
-        eyebrow: "Áreas de atuação",
-        title: "Uma mesma forma de pensar, aplicada a diferentes tipos de experiência.",
-        text: "Minha atuação combina pensamento visual, estrutura, tecnologia e atenção à experiência do usuário. As ferramentas mudam conforme o projeto, mas o objetivo permanece: tornar informações, produtos e interações mais claros, úteis e eficientes.",
+        eyebrow: "Competências centrais",
+        title: "Análise, mudança e tecnologia conectadas.",
+        text: "Minha abordagem combina análise de negócios, apoio à gestão de mudanças e melhoria de processos, sustentada pela experiência prática em design e tecnologia.",
       },
       selected: {
-        eyebrow: "Outros trabalhos",
-        title: "Projetos construídos em diferentes contextos, formatos e níveis de complexidade.",
-        text: "Nem todo trabalho precisa ser um grande case. Esta seleção apresenta outros projetos relevantes, organizados por especialidade e pelo tipo de problema resolvido.",
+        eyebrow: "Outros projetos",
+        title: "Uma trajetória multidisciplinar na prática.",
+        text: "Explore outros trabalhos em design instrucional, comunicação visual e produtos digitais.",
       },
       about: {
-        eyebrow: "Sobre mim",
-        title: "Design, tecnologia e aprendizagem sempre fizeram parte da mesma trajetória.",
+        eyebrow: "Visão profissional",
+        title: "Compreender o problema antes de definir a solução.",
         text: "",
         paragraphs: [
-          "Sou um designer multidisciplinar com experiência em design visual, desenvolvimento de conteúdos de aprendizagem e criação de produtos digitais. Minha formação em tecnologia e minha atuação em projetos corporativos ampliaram minha capacidade de conectar necessidades de negócio, experiência do usuário e execução visual.",
-          "Gosto de compreender o problema antes de escolher a ferramenta. Em alguns projetos, a melhor solução é um curso interativo. Em outros, uma interface, um sistema visual, uma automação ou uma aplicação web.",
+          "Sou Analista de Negócios e atuo na interseção entre tecnologia corporativa, gestão de mudanças e adoção de sistemas. Meu trabalho envolve esclarecer necessidades de negócio, definir o escopo de soluções de capacitação, avaliar impactos de mudanças e alinhar stakeholders ao longo das entregas.",
+          "Minha experiência em design instrucional, comunicação visual e desenvolvimento de produtos digitais me permite conectar requisitos operacionais à viabilidade técnica e à experiência do usuário. Seja a resposta um processo mais claro, uma solução de aprendizagem ou uma ferramenta de automação, meu foco está no que o problema realmente exige.",
         ],
-        cta: "Conhecer minha trajetória",
+        cta: "Conhecer minha trajetória profissional",
       },
       skills: {
-        eyebrow: "Competências e ferramentas",
-        title: "Ferramentas são parte do processo, não o ponto de partida.",
-        text: "Escolho tecnologias e métodos de acordo com o problema, o público e o resultado esperado.",
+        eyebrow: "Habilidades e competências",
+        title: "Competências que conectam necessidades de negócio às entregas.",
+        text: "Minhas competências centrais são sustentadas pela experiência prática com sistemas corporativos, tecnologias de aprendizagem, design e desenvolvimento de software.",
+        groups: [
+          { title: "Análise de Negócios", items: ["Análise de necessidades de negócio", "Levantamento de requisitos", "Análise e validação de requisitos", "Definição e gestão de escopo", "Análise e documentação de processos de negócio", "Apoio à tomada de decisão"] },
+          { title: "Stakeholders e Entregas", items: ["Alinhamento de stakeholders", "Colaboração multidisciplinar", "Negociação", "Planejamento e coordenação de entregas", "Gestão de dependências", "Identificação de riscos", "Garantia da qualidade"] },
+          { title: "Transformação Digital e Gestão de Mudanças", items: ["Análise de impactos sobre entregáveis de capacitação", "Adoção de sistemas corporativos", "Capacitação de usuários", "Processos de negócio ERP", "Comunicação técnica", "Transferência de conhecimento"] },
+          { title: "Melhoria de Processos e Automação", items: ["Pensamento sistêmico", "Análise de fluxos de trabalho", "Padronização de processos", "Regras de negócio", "Automação de processos", "Melhoria contínua"] },
+          { title: "Produtos e Tecnologia", items: ["Descoberta de produto", "Jornadas de usuários", "UX/UI", "Prototipação", "Análise de produto", "Desenvolvimento de software", "Desenvolvimento assistido por IA"] },
+          { title: "Aprendizagem e Comunicação", items: ["Design instrucional", "Design de experiências de aprendizagem", "Documentação de processos", "Apoio à execução", "Comunicação visual", "Arquitetura da informação"] },
+        ],
+      },
+      tools: {
+        eyebrow: "Ferramentas e tecnologias",
+        title: "Repertório técnico na prática",
+        text: "Ferramentas que utilizo conforme as necessidades de cada projeto.",
         groups: [
           { title: "Aprendizagem e Design Instrucional", items: ["Storyline 360", "Rise 360", "SCORM", "Enable Now", "Genially", "Roteirização", "Arquitetura de conteúdo", "Design de experiências de aprendizagem"] },
           { title: "Design Visual e Interação", items: ["Figma", "Photoshop", "Illustrator", "After Effects", "Camtasia", "Design de interfaces", "Design gráfico", "Prototipação"] },
@@ -587,33 +655,33 @@ export const content: Record<Locale, Content> = {
         ],
       },
       experience: {
-        eyebrow: "Experiência",
-        title: "Experiência em projetos de design, aprendizagem e tecnologia.",
-        text: "Minha trajetória inclui criação visual, desenvolvimento de conteúdos digitais, projetos corporativos e construção de soluções para diferentes públicos e contextos.",
+        eyebrow: "Experiência profissional",
+        title: "Uma trajetória conectando negócios, aprendizagem e tecnologia.",
+        text: "Minha experiência combina transformação corporativa, aprendizagem empresarial, comunicação visual e soluções digitais.",
         items: [
-          { company: "Tata Consultancy Services", role: "Designer Instrucional e Designer Gráfico", period: "01/2024 — atual" },
+          { company: "Tata Consultancy Services", role: "Analista de Negócios — Transformação Digital e Gestão de Mudanças", period: "01/2024 — atual" },
           { company: "Plural Desenvolvimento de Web", role: "Designer Gráfico e Designer Instrucional", period: "03/2021 — 12/2023" },
           { company: "Nova Concursos", role: "Designer Gráfico e Assistente de Marketing", period: "02/2018 — 03/2020" },
         ],
         cta: "Ver experiência completa",
       },
       contact: {
-        title: "Tem uma oportunidade, um projeto ou um problema que precisa ser melhor resolvido?",
-        text: "Estou disponível para conversar sobre oportunidades em design instrucional, design visual, produtos digitais e projetos que combinem design, tecnologia e inteligência artificial.",
-        primary: "Enviar mensagem",
+        title: "Vamos conversar sobre sua próxima iniciativa de transformação.",
+        text: "Estou aberto a oportunidades profissionais em análise de negócios, transformação digital, gestão de mudanças e melhoria de processos, incluindo posições remotas e internacionais.",
+        primary: "Entre em contato",
         secondary: "Ver LinkedIn",
       },
     },
     pages: {
       work: {
         eyebrow: "Portfólio",
-        title: "Projetos em aprendizagem, comunicação visual e produtos digitais.",
-        text: "Esta seleção reúne experiências interativas, sistemas visuais, vídeos e produtos digitais. Cada projeto apresenta o contexto, meu papel, as decisões tomadas e a solução construída.",
+        title: "Projetos em negócios, aprendizagem e tecnologia.",
+        text: "Explore produtos digitais, soluções de aprendizagem e projetos de comunicação visual. Cada caso apresenta o contexto, minha contribuição, as decisões tomadas e a solução desenvolvida.",
       },
       expertise: {
         eyebrow: "Especialidades",
-        title: "Três áreas conectadas por uma mesma forma de resolver problemas.",
-        text: "Minha atuação se desenvolveu em contextos diferentes, mas sempre partiu da mesma base: organizar informações, compreender pessoas, construir uma direção clara e transformar ideias em experiências utilizáveis.",
+        title: "Uma abordagem multidisciplinar para resolver desafios de negócio.",
+        text: "Análise de negócios, apoio à gestão de mudanças e melhoria de processos são sustentados pela experiência prática em aprendizagem, design e produtos digitais.",
       },
       about: {
         eyebrow: "Sobre mim",
@@ -624,21 +692,22 @@ export const content: Record<Locale, Content> = {
           "Hoje, atuo de forma multidisciplinar. Posso desenvolver uma experiência de aprendizagem, estruturar uma comunicação visual, desenhar uma interface ou construir uma aplicação web. O formato depende da necessidade; a forma de pensar permanece consistente.",
           "Minha formação em Análise e Desenvolvimento de Sistemas, Design Instrucional e Gestão de Projetos complementa a experiência prática que construí trabalhando com design visual, cursos digitais, conteúdos corporativos e soluções digitais.",
         ],
-        education: ["Tecnólogo em Análise e Desenvolvimento de Sistemas — UNINOVE", "Pós-graduação em Design Instrucional — UNOPAR", "MBA em Gestão de Projetos"],
+        education: ["Tecnólogo em Análise e Desenvolvimento de Sistemas — UNINOVE", "Pós-graduação em Design Instrucional — UNOPAR", "MBA em Gestão de Projetos (pós-graduação lato sensu)", "Bacharelado em Engenharia de Software — conclusão prevista para 2030"],
         principles: [
-          { title: "Clareza antes da complexidade", text: "Uma boa solução não precisa parecer complicada para demonstrar valor." },
-          { title: "A ferramenta vem depois do problema", text: "Não começo escolhendo tecnologia ou formato. Primeiro, procuro compreender o que precisa ser resolvido." },
-          { title: "Design precisa cumprir uma função", text: "Estética, conteúdo e interação devem trabalhar juntos para orientar a experiência." },
-          { title: "IA acelera, mas não substitui decisão", text: "Utilizo inteligência artificial para explorar, construir e automatizar, mantendo responsabilidade sobre as escolhas e o resultado." },
-          { title: "Versatilidade com direção", text: "Atuar em diferentes áreas não significa tratar tudo da mesma forma. Cada projeto exige profundidade, contexto e critérios próprios." },
+          { title: "Compreender antes de agir", text: "Investigo necessidades, restrições e dependências antes de assumir compromissos com uma solução." },
+          { title: "Pensar além das tarefas isoladas", text: "Considero como mudanças afetam pessoas, processos e entregáveis subsequentes." },
+          { title: "Decidir com contexto", text: "Reúno evidências, perspectivas dos envolvidos e restrições operacionais para apoiar decisões fundamentadas." },
+          { title: "Escolher a solução depois do problema", text: "O formato e a tecnologia devem responder à necessidade real de negócio." },
+          { title: "Melhorar sem comprometer a qualidade", text: "Busco reduzir retrabalho e simplificar fluxos preservando precisão e consistência." },
+          { title: "Utilizar IA com responsabilidade", text: "Utilizo IA para explorar, prototipar e automatizar, mantendo a responsabilidade pelas decisões e validações." },
         ],
         experience: [
           {
             company: "Tata Consultancy Services",
-            role: "Designer Instrucional e Designer Gráfico",
+            role: "Analista de Negócios — Transformação Digital e Gestão de Mudanças",
             period: "01/2024 — atual",
-            text: "Criação de materiais visuais para treinamentos corporativos, incluindo apresentações, infográficos, ícones, diagramas, elementos de interface e ativos para experiências de aprendizagem em SAP S/4HANA. Colaboração com designers instrucionais, especialistas no assunto, analistas de negócio e partes interessadas, usando IA para apoiar ideação, estruturação de conteúdo e eficiência do fluxo criativo.",
-            tools: ["Adobe Illustrator", "Photoshop", "Premiere", "Figma", "PowerPoint", "Microsoft Office", "Microsoft Teams", "ChatGPT", "Claude", "Gemini"],
+            text: "Apoio iniciativas de transformação corporativa e gestão de mudanças na Tata Consultancy Services (TCS), com atuação junto à Petrobras como cliente, no contexto de processos de negócio SAP e capacitação de usuários. Meu trabalho inclui levantamento e validação de requisitos de soluções de capacitação, definição de escopo, análise dos impactos de mudanças sobre os entregáveis, alinhamento de stakeholders, planejamento de entregas, gestão de dependências e garantia da qualidade. Colaboro com product owners, stakeholders de negócio e especialistas funcionais para traduzir processos operacionais em materiais de aprendizagem e apoio à execução claros e validados. Também identifico oportunidades de melhoria de fluxos, padronização e automação para reduzir esforço manual e aumentar a consistência.",
+            tools: ["Adobe Illustrator", "Photoshop", "Premiere", "Figma", "PowerPoint", "Microsoft Office", "Microsoft Teams", "SAP S/4HANA", "Articulate Rise", "ChatGPT", "Claude", "Gemini"],
           },
           {
             company: "Plural Desenvolvimento de Web Ltda",
@@ -660,25 +729,26 @@ export const content: Record<Locale, Content> = {
       },
       contact: {
         eyebrow: "Contato",
-        title: "Vamos conversar sobre uma oportunidade, um projeto ou uma ideia.",
-        text: "Estou disponível para oportunidades remotas e internacionais, projetos de design instrucional, design visual, produtos digitais e trabalhos que combinem design, tecnologia e inteligência artificial.",
+        title: "Vamos conversar sobre oportunidades profissionais.",
+        text: "Estou aberto a conversar sobre análise de negócios, adoção de tecnologias corporativas e transformação digital, além de oportunidades em que minha experiência multidisciplinar possa agregar valor.",
         channels: ["WhatsApp: +55 35 99272-0543", "E-mail: jonatha.teixeira.business@gmail.com", "LinkedIn: linkedin.com/in/jonatha-l-teixeira-jlt"],
         fields: ["Nome", "E-mail", "Empresa", "Assunto", "Mensagem"],
-        subjects: ["Oportunidade profissional", "Design instrucional", "Design visual", "Site ou aplicação", "Outro projeto"],
+        subjects: ["Oportunidade profissional", "Análise de negócios", "Transformação digital", "Melhoria de processos e automação", "Outros assuntos"],
       },
     },
     footer: {
-      title: "Tem uma oportunidade, um projeto ou uma ideia em mente?",
+        title: "Tem um desafio de negócio ou uma oportunidade profissional em mente?",
       text: "Vamos construir algo útil.",
       button: "Iniciar uma conversa",
-      signature: "Designer multidisciplinar criando experiências digitais em aprendizagem, comunicação visual e produtos digitais.",
+      signature: "Analista de Negócios com atuação em transformação digital, gestão de mudanças e adoção de sistemas corporativos.",
       location: "Brasil",
-      availability: "Disponível para oportunidades remotas e internacionais",
+      availability: "Aberto a oportunidades remotas e internacionais",
       columns: [
         { title: "Navegação", links: [{ label: "Projetos", href: "/pt-br/work" }, { label: "Sobre", href: "/pt-br/about" }, { label: "Contato", href: "/pt-br/#contact" }] },
         { title: "Conexões", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "E-mail", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
       ],
     },
+    professionalPillars: professionalPillarsPtBr,
     expertise: portugueseExpertise,
     projects: projectsPtAll,
   },
