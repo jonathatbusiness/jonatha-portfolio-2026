@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FiMail } from "react-icons/fi";
-import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { getContent, localizedPath, type Locale } from "@/lib/content";
 import { Container } from "./ui";
 
@@ -107,6 +107,7 @@ export function Header({ locale, path }: Readonly<{ locale: Locale; path: string
                   <MobileContactLink href="https://wa.me/5535992720543" icon={<FaWhatsapp />} label="WhatsApp" onNavigate={closeMenu} />
                   <MobileContactLink href="mailto:jonatha.teixeira.business@gmail.com" icon={<FiMail />} label={locale === "en" ? "Email" : "E-mail"} onNavigate={closeMenu} />
                   <MobileContactLink href="https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" icon={<FaLinkedinIn />} label="LinkedIn" onNavigate={closeMenu} />
+                  <MobileContactLink href="https://github.com/jonathatbusiness/" icon={<FaGithub />} label="GitHub" onNavigate={closeMenu} />
                 </div>
                 <LanguageSwitcher locale={locale} path={path} onNavigate={closeMenu} variant="drawer" />
               </div>
@@ -167,7 +168,7 @@ function LanguageSwitcher({
 
   return (
     <div
-      className={`language-switcher relative inline-grid w-[8.75rem] grid-cols-2 items-center rounded-xl border p-1 text-center text-xs font-semibold uppercase tracking-[0.08em] ${
+      className={`language-switcher relative inline-grid w-[12rem] grid-cols-3 items-center rounded-xl border p-1 text-center text-xs font-semibold uppercase tracking-[0.08em] ${
         variant === "header" ? "border-white/40" : "border-[var(--color-border)]"
       }`}
       data-locale={locale}
@@ -180,6 +181,9 @@ function LanguageSwitcher({
       </Link>
       <Link className={`relative z-10 whitespace-nowrap rounded-lg px-2 py-2 transition-colors ${locale === "pt-br" ? currentClass : inactiveClass}`} href={localizedPath("pt-br", path)} onClick={onNavigate} aria-current={locale === "pt-br" ? "true" : undefined}>
         PT-BR
+      </Link>
+      <Link className={`relative z-10 whitespace-nowrap rounded-lg px-2 py-2 transition-colors ${locale === "es" ? currentClass : inactiveClass}`} href={localizedPath("es", path)} onClick={onNavigate} aria-current={locale === "es" ? "true" : undefined}>
+        ES
       </Link>
     </div>
   );

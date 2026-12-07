@@ -9,9 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path, locale: "en" as const, alternate: `/pt-br${path === "/" ? "" : path}` },
       { path: `/pt-br${path === "/" ? "" : path}`, locale: "pt-br" as const, alternate: path },
     ]),
+    { path: "/es/work", locale: "es" as const, alternate: "/work" },
     ...content.en.projects.flatMap((project) => [
       { path: `/work/${project.slug}`, locale: "en" as const, alternate: `/pt-br/work/${project.slug}` },
       { path: `/pt-br/work/${project.slug}`, locale: "pt-br" as const, alternate: `/work/${project.slug}` },
+      { path: `/es/work/${project.slug}`, locale: "es" as const, alternate: `/work/${project.slug}` },
     ]),
   ];
 

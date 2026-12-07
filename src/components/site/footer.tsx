@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaGithub } from "react-icons/fa6";
 import { getContent, type Locale } from "@/lib/content";
 import { Container } from "./ui";
 
@@ -15,7 +16,8 @@ export function Footer({ locale }: Readonly<{ locale: Locale }>) {
               <ul className="mt-5 grid gap-3 text-white/75">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link className="transition-colors hover:text-white" href={link.href}>
+                    <Link className="inline-flex items-center gap-2 transition-colors hover:text-white" href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                      {link.label === "GitHub" ? <FaGithub aria-hidden="true" /> : null}
                       {link.label}
                     </Link>
                   </li>

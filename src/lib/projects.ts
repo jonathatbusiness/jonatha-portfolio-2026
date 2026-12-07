@@ -50,6 +50,30 @@ const mediaAltEn = {
 
 export const projectsPt: Project[] = [
   {
+    slug: "irish-cv-builder",
+    area: areas.digital,
+    title: "Irish CV Builder — Gerador de Currículos para a Irlanda",
+    subtitle: "Da pesquisa sobre recrutamento ao desenho de uma solução digital guiada",
+    summary: "Pesquisa de práticas de recrutamento na Irlanda e tradução de orientações dispersas em requisitos, regras de negócio e um wizard adaptativo para criar currículos em inglês, considerando a compatibilidade com sistemas ATS e a legibilidade para recrutadores.",
+    cardSummary: "Pesquisa de práticas de recrutamento na Irlanda e tradução de orientações dispersas em requisitos, regras de negócio e um wizard adaptativo para criar currículos em inglês, considerando a compatibilidade com sistemas ATS e a legibilidade para recrutadores.",
+    status: "Projeto independente — Plano Irlanda",
+    role: ["Pesquisa de domínio", "Análise de requisitos", "Desenho de soluções", "Design de interface", "Desenvolvimento da solução"],
+    services: ["Pesquisa de negócio", "Análise de requisitos", "Regras de negócio", "Arquitetura da informação", "Experiência do usuário", "Melhoria de processos"],
+    tags: ["Business Analysis", "Product Development", "UX Design", "Process Improvement"],
+    coverImage: "/images/projects/irish-cv-builder.webp",
+    media: [{ type: "image", src: "/images/projects/irish-cv-builder.webp", alt: "Interface do Irish CV Builder, ferramenta guiada de criação de currículos para o mercado irlandês." }],
+    content: {
+      overview: ["O Irish CV Builder é uma ferramenta independente desenvolvida como parte do Plano Irlanda, projeto voltado a orientar pessoas interessadas em trabalhar e viver no país. A iniciativa surgiu da necessidade de compreender as particularidades do mercado de trabalho irlandês e facilitar a elaboração de currículos adequados a esse contexto."],
+      challenge: ["Candidatos internacionais precisam interpretar orientações de recrutamento provenientes de diferentes fontes, identificar quais informações são relevantes para a vaga e compreender como apresentá-las de maneira adequada. Modelos genéricos nem sempre contemplam as diferenças entre perfis profissionais, a necessidade de adaptar o conteúdo à oportunidade e os requisitos de legibilidade para sistemas de triagem e recrutadores."],
+      role: ["Realizei uma pesquisa em diferentes fontes sobre práticas de elaboração de currículos para o mercado irlandês. Consolidei as recomendações, identifiquei padrões recorrentes e traduzi esse conhecimento em requisitos funcionais, regras de preenchimento, critérios de apresentação e orientações contextuais. A análise considerou a relevância das informações para a vaga, a organização do conteúdo, a clareza da linguagem e a redução de dados pessoais desnecessários."],
+      approach: ["Estruturei um wizard adaptativo que orienta o usuário desde a definição da vaga desejada até a revisão do currículo e da carta de apresentação. O fluxo contempla dados pessoais, perfil profissional, competências, experiências, formação, certificações e informações adicionais. As regras de negócio diferenciam candidaturas operacionais ou de entrada de candidaturas profissionais qualificadas, ajustando os campos e as orientações à finalidade do documento."],
+      solution: ["A interface em português brasileiro facilita o preenchimento, enquanto os documentos são estruturados em inglês. A solução prioriza conteúdo relevante, hierarquia textual clara e formatação simples em A4, buscando favorecer tanto a leitura automatizada por ATS quanto a avaliação humana. Também contempla orientações para evitar a inclusão de informações fictícias, como endereços ou qualificações inexistentes."],
+      outcome: ["O projeto materializa a pesquisa de domínio em uma ferramenta prática e reutilizável. Em vez de exigir que cada candidato interprete isoladamente todas as recomendações, a solução incorpora essas orientações ao próprio fluxo de preenchimento, oferecendo uma estrutura consistente para preparar documentos de candidatura. A compatibilidade com ATS é um objetivo de design, não uma garantia de aprovação ou de classificação em processos seletivos."],
+    },
+    relevanceToBusinessAnalysis: "Este projeto demonstra pesquisa de domínio, análise de requisitos, definição de regras de negócio, desenho de solução e melhoria de processos aplicados à criação de uma ferramenta digital guiada.",
+    seo: { title: "Irish CV Builder | Business Analysis e Design de Soluções | Jonatha Teixeira", description: "Case de Business Analysis sobre pesquisa de recrutamento na Irlanda, análise de requisitos e desenvolvimento de um gerador guiado de currículos com foco em ATS e legibilidade." },
+  },
+  {
     slug: "ai-at-work-think-before-you-prompt",
     area: areas.instructional,
     title: "AI at Work: Think Before You Prompt",
@@ -954,6 +978,11 @@ export const projectsPtAll = [...projectsPt, ...remainingPt].map((project) => ({
 }));
 
 const roleTranslations: Record<string, string> = {
+  "Pesquisa de domínio": "Domain research",
+  "Análise de requisitos": "Requirements analysis",
+  "Desenho de soluções": "Solution design",
+  "Design de interface": "Interface design",
+  "Desenvolvimento da solução": "Solution development",
   "Desenvolvedor Storyline": "Storyline Developer",
   "Designer Visual": "Visual Designer",
   "Designer visual": "Visual Designer",
@@ -980,6 +1009,11 @@ const roleTranslations: Record<string, string> = {
 };
 
 const serviceTranslations: Record<string, string> = {
+  "Pesquisa de negócio": "Business research",
+  "Regras de negócio": "Business rules",
+  "Arquitetura da informação": "Information architecture",
+  "Experiência do usuário": "User experience",
+  "Melhoria de processos": "Process improvement",
   "Desenvolvimento em Storyline": "Storyline development",
   "Identidade visual": "Visual identity",
   "Design de interface": "Interface design",
@@ -1029,6 +1063,10 @@ const serviceTranslations: Record<string, string> = {
 };
 
 const tagTranslations: Record<string, string> = {
+  "Business Analysis": "Business Analysis",
+  "Product Development": "Product Development",
+  "UX Design": "UX Design",
+  "Process Improvement": "Process Improvement",
   "Identidade visual": "Visual identity",
   "Experiência de aprendizagem": "Learning experience",
   "Edição de vídeo": "Video editing",
@@ -1056,7 +1094,9 @@ export const projectsEn: Project[] = projectsPtAll.map((project) => ({
   title:
     project.slug === "selected-social-media-work"
       ? "Selected Social Media Work"
-      : project.title,
+      : project.slug === "irish-cv-builder"
+        ? "Irish CV Builder"
+        : project.title,
   area: project.area,
   subtitle: translateSubtitle(project.slug, project.subtitle ?? ""),
   summary: translateSummary(project.slug, project.summary),
@@ -1085,7 +1125,7 @@ export const projectsEn: Project[] = projectsPtAll.map((project) => ({
   content: translateContent(project.slug),
   relevanceToBusinessAnalysis: translateBusinessAnalysisPerspective(project.slug),
   seo: {
-    title: `${project.title} — Case Study | Jonatha Teixeira`,
+    title: project.slug === "irish-cv-builder" ? "Irish CV Builder | Business Analysis and Solution Design | Jonatha Teixeira" : `${project.title} — Case Study | Jonatha Teixeira`,
     description: translateCard(
       project.slug,
       project.cardSummary ?? project.summary,
@@ -1093,8 +1133,35 @@ export const projectsEn: Project[] = projectsPtAll.map((project) => ({
   },
 }));
 
+export const projectsEs: Project[] = projectsEn.map((project) =>
+  project.slug === "irish-cv-builder"
+    ? {
+        ...project,
+        title: "Irish CV Builder — Generador de currículos para Irlanda",
+        subtitle: "De la investigación sobre selección de personal al diseño de una solución digital guiada",
+        summary: "Investigación de prácticas de selección en Irlanda y transformación de recomendaciones dispersas en requisitos, reglas de negocio y un asistente adaptativo para crear currículos en inglés, con especial atención a la compatibilidad con ATS y la legibilidad para los reclutadores.",
+        cardSummary: "Investigación de prácticas de selección en Irlanda y transformación de recomendaciones dispersas en requisitos, reglas de negocio y un asistente adaptativo para crear currículos en inglés, con especial atención a la compatibilidad con ATS y la legibilidad para los reclutadores.",
+        role: ["Investigación del dominio", "Análisis de requisitos", "Diseño de soluciones", "Diseño de interfaz", "Desarrollo de la solución"],
+        services: ["Investigación de negocio", "Análisis de requisitos", "Reglas de negocio", "Arquitectura de la información", "Experiencia de usuario", "Mejora de procesos"],
+        tags: ["Análisis de negocio", "Desarrollo de productos", "Diseño UX", "Mejora de procesos"],
+        media: [{ type: "image", src: "/images/projects/irish-cv-builder.webp", alt: "Interfaz de Irish CV Builder, herramienta guiada para crear currículos destinados al mercado laboral irlandés." }],
+        content: {
+          overview: ["Irish CV Builder es una herramienta independiente desarrollada como parte de Plano Irlanda, un proyecto destinado a orientar a personas interesadas en trabajar y vivir en el país. La iniciativa surgió de la necesidad de comprender las particularidades del mercado laboral irlandés y facilitar la elaboración de currículos adecuados a ese contexto."],
+          challenge: ["Los candidatos internacionales deben interpretar recomendaciones de selección procedentes de distintas fuentes, identificar la información relevante para el puesto y comprender cómo presentarla adecuadamente. Las plantillas genéricas no siempre contemplan las diferencias entre perfiles profesionales, la necesidad de adaptar el contenido a una oferta concreta ni los requisitos de legibilidad para sistemas automatizados de selección y reclutadores."],
+          role: ["Investigué en distintas fuentes las prácticas de elaboración de currículos para el mercado laboral irlandés. Consolidé las recomendaciones, identifiqué patrones recurrentes y transformé ese conocimiento en requisitos funcionales, reglas de introducción de datos, criterios de presentación y orientaciones contextuales. El análisis tuvo en cuenta la relevancia de la información para el puesto, la organización del contenido, la claridad del lenguaje y la reducción de datos personales innecesarios."],
+          approach: ["Diseñé un asistente adaptativo que guía al usuario desde la definición del puesto deseado hasta la revisión del currículo y la carta de presentación. El flujo incluye datos personales, perfil profesional, competencias, experiencia laboral, formación, certificaciones e información adicional. Las reglas de negocio distinguen entre candidaturas a puestos operativos o de nivel inicial y candidaturas a puestos profesionales cualificados, adaptando los campos y las orientaciones a la finalidad del documento."],
+          solution: ["La interfaz en portugués de Brasil facilita la introducción de datos, mientras que los documentos se estructuran en inglés. La solución prioriza el contenido relevante, una jerarquía textual clara y un formato A4 sencillo, con el objetivo de facilitar tanto la lectura automatizada mediante ATS como la evaluación humana. También incluye orientaciones para evitar la incorporación de información ficticia, como direcciones o cualificaciones inexistentes."],
+          outcome: ["El proyecto convierte la investigación del dominio en una herramienta práctica y reutilizable. En lugar de exigir que cada candidato interprete todas las recomendaciones por separado, la solución incorpora estas orientaciones directamente al flujo de introducción de datos y proporciona una estructura coherente para preparar documentos de candidatura. La compatibilidad con ATS es un objetivo de diseño, no una garantía de superar filtros o de obtener una determinada clasificación en los procesos de selección."],
+        },
+        relevanceToBusinessAnalysis: "Este proyecto demuestra investigación del dominio, análisis de requisitos, definición de reglas de negocio, diseño de soluciones y mejora de procesos aplicados a una herramienta digital guiada.",
+        seo: { title: "Irish CV Builder | Análisis de negocio y diseño de soluciones | Jonatha Teixeira", description: "Caso de análisis de negocio sobre investigación de selección en Irlanda, análisis de requisitos y diseño de un generador guiado de currículos con enfoque en ATS y legibilidad." },
+      }
+    : project,
+);
+
 function translateBusinessAnalysisPerspective(slug: string) {
   const perspectives: Record<string, string> = {
+    "irish-cv-builder": "This project demonstrates domain research, requirements analysis, business rule definition, solution design and process improvement applied to a guided digital tool.",
     discerenow: "This project explores a process improvement opportunity in digital learning production: reducing the manual reinterpretation of structured Word documents. My contribution connects product definition, content transformation rules, solution design and a proposed Word-to-SCORM/Web workflow. The product remains in development.",
     "jonjobs-h2": "This product illustrates how I translate a user problem into a digital solution, structure the application journey and refine the product through feedback and observed behaviour. It combines requirements definition, user experience and ongoing product improvement.",
     "ai-at-work-think-before-you-prompt": "This learning experience demonstrates how technical and organisational concerns can be translated into accessible guidance for responsible technology use. The emphasis is on communication, practical decision-making and user enablement.",
@@ -1126,6 +1193,7 @@ function translateList(
 
 function translateSubtitle(slug: string, fallback: string) {
   const subtitles: Record<string, string> = {
+    "irish-cv-builder": "From recruitment research to a guided digital solution",
     "ai-at-work-think-before-you-prompt":
       "An interactive corporate microlearning experience about using generative AI responsibly at work.",
     "canteiro-de-ideias":
@@ -1154,6 +1222,7 @@ function translateSubtitle(slug: string, fallback: string) {
 
 function translateSummary(slug: string, fallback: string) {
   const summaries: Record<string, string> = {
+    "irish-cv-builder": "Research into Irish recruitment practices translated into requirements, business rules and an adaptive wizard for creating English-language CVs, with a focus on ATS compatibility and readability for recruiters.",
     "ai-at-work-think-before-you-prompt":
       "Risks of sharing sensitive information with generative AI tools.",
     "canteiro-de-ideias":
@@ -1186,6 +1255,7 @@ function translateCard(slug: string, fallback: string) {
 
 function translateAlt(slug: string, fallback: string) {
   const alts: Record<string, string> = {
+    "irish-cv-builder": "Irish CV Builder interface, a guided tool for creating CVs for the Irish labour market.",
     "canteiro-de-ideias": mediaAltEn.canteiro,
     "evoluir-cotrijal": mediaAltEn.evoluir,
     "jonjobs-h2": mediaAltEn.h2,
@@ -1202,6 +1272,16 @@ function translateAlt(slug: string, fallback: string) {
 
 function translateContent(slug: string): Project["content"] {
   const source = projectsPtAll.find((project) => project.slug === slug);
+  if (slug === "irish-cv-builder") {
+    return {
+      overview: ["Irish CV Builder is an independent tool developed as part of Plano Irlanda, a project designed to support people interested in working and living in Ireland. It originated from the need to understand the characteristics of the Irish labour market and help candidates prepare CVs suited to that context."],
+      challenge: ["International candidates must interpret recruitment guidance from multiple sources, identify information relevant to their target role and understand how to present it effectively. Generic templates do not always account for differences between candidate profiles, the need to tailor content to a specific opportunity, or readability requirements for automated screening systems and recruiters."],
+      role: ["I researched CV-writing practices for the Irish labour market across multiple sources. I consolidated the guidance, identified recurring patterns and translated this knowledge into functional requirements, input rules, presentation criteria and contextual guidance. The analysis considered relevance to the target role, content organisation, clarity of language and the reduction of unnecessary personal information."],
+      approach: ["I designed an adaptive wizard that guides users from defining their target role through to reviewing their CV and cover letter. The workflow covers personal details, professional profile, key skills, work experience, education, certifications and additional information. Business rules distinguish between entry-level or operational applications and skilled professional applications, adapting fields and guidance to the purpose of the document."],
+      solution: ["The Brazilian Portuguese interface supports data entry, while the documents are structured in English. The solution prioritises relevant content, a clear textual hierarchy and simple A4 formatting, designed to support both automated ATS parsing and human review. It also provides guidance against fabricating information, such as addresses or qualifications."],
+      outcome: ["The project translates domain research into a practical, reusable tool. Rather than requiring each candidate to interpret all the guidance independently, the solution embeds these recommendations directly into the data-entry workflow, providing a consistent structure for preparing application documents. ATS compatibility is a design objective, not a guarantee of screening success or ranking in recruitment processes."],
+    };
+  }
   if (slug === "ai-at-work-think-before-you-prompt") {
     return {
       overview: [

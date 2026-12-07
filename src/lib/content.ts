@@ -1,17 +1,18 @@
-import { projectsEn, projectsPtAll } from "./projects";
+import { projectsEn, projectsEs, projectsPtAll } from "./projects";
 
-export type Locale = "en" | "pt-br";
+export type Locale = "en" | "pt-br" | "es";
 export type AreaId = "instructional-design" | "visual-design" | "digital-products";
 export type ProfessionalPillarId =
   | "business-analysis"
   | "change-enablement"
   | "process-improvement";
 
-export const locales = ["en", "pt-br"] as const;
+export const locales = ["en", "pt-br", "es"] as const;
 
 export const localeNames: Record<Locale, string> = {
   en: "EN",
   "pt-br": "PT-BR",
+  es: "ES",
 };
 
 export const areaColors: Record<AreaId, string> = {
@@ -563,7 +564,7 @@ export const content: Record<Locale, Content> = {
       availability: "Open to remote and international opportunities",
       columns: [
         { title: "Navigation", links: [{ label: "Work", href: "/work" }, { label: "About", href: "/about" }, { label: "Contact", href: "/#contact" }] },
-        { title: "Connections", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "Email", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
+        { title: "Connections", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "GitHub", href: "https://github.com/jonathatbusiness/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "Email", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
       ],
     },
     professionalPillars: professionalPillarsEn,
@@ -745,25 +746,28 @@ export const content: Record<Locale, Content> = {
       availability: "Aberto a oportunidades remotas e internacionais",
       columns: [
         { title: "Navegação", links: [{ label: "Projetos", href: "/pt-br/work" }, { label: "Sobre", href: "/pt-br/about" }, { label: "Contato", href: "/pt-br/#contact" }] },
-        { title: "Conexões", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "E-mail", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
+        { title: "Conexões", links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/jonatha-l-teixeira-jlt/" }, { label: "GitHub", href: "https://github.com/jonathatbusiness/" }, { label: "WhatsApp", href: "https://wa.me/5535992720543" }, { label: "E-mail", href: "mailto:jonatha.teixeira.business@gmail.com" }] },
       ],
     },
     professionalPillars: professionalPillarsPtBr,
     expertise: portugueseExpertise,
     projects: projectsPtAll,
   },
+  es: {} as Content,
 };
+
+content.es = { ...content.en, projects: projectsEs };
 
 export function getContent(locale: Locale) {
   return content[locale];
 }
 
 export function localizedPath(locale: Locale, path: string) {
-  return locale === "pt-br" ? ptPath(path) : enPath(path);
+  return locale === "pt-br" ? ptPath(path) : locale === "es" ? `/es${path === "/" ? "" : path}` : enPath(path);
 }
 
 export function alternatePath(locale: Locale, path: string) {
-  return locale === "pt-br" ? enPath(path) : ptPath(path);
+  return locale === "pt-br" ? enPath(path) : locale === "es" ? enPath(path) : ptPath(path);
 }
 
 export function getExpertise(locale: Locale, id: AreaId) {

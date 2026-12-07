@@ -40,11 +40,16 @@ const routeMetadata: Record<Locale, Record<string, { title: string; description:
       description: "Entre em contato sobre oportunidades em análise de negócios, transformação digital, adoção de sistemas corporativos e melhoria de processos.",
     },
   },
+  es: {
+    "/": { title: "Jonatha Teixeira — Analista de Negocio y Transformación Digital", description: "Analista de Negocio enfocado en transformación digital, adopción de sistemas corporativos y mejora de procesos." },
+    "/about": { title: "Sobre Jonatha Teixeira — Analista de Negocio", description: "Experiencia profesional en análisis de negocio, transformación digital, coordinación de entregas y mejora de procesos." },
+    "/work": { title: "Portafolio y casos — Jonatha Teixeira", description: "Explora casos de productos digitales, aprendizaje corporativo, adopción de tecnología y comunicación visual." },
+    "/contact": { title: "Contacto — Jonatha Teixeira", description: "Ponte en contacto sobre oportunidades profesionales en análisis de negocio, transformación digital y mejora de procesos." },
+  },
 };
 
 export function getRouteMetadata(locale: Locale, path: string): Metadata {
-  const localizedPath = locale === "pt-br" ? `/pt-br${path === "/" ? "" : path}` : path;
-  const alternatePath = locale === "pt-br" ? path : `/pt-br${path === "/" ? "" : path}`;
+  const localizedPath = locale === "pt-br" ? `/pt-br${path === "/" ? "" : path}` : locale === "es" ? `/es${path === "/" ? "" : path}` : path;
   const copy = routeMetadata[locale][path];
   const imageAlt = locale === "pt-br" ? "Jonatha Teixeira — Analista de Negócios" : "Jonatha Teixeira — Business Analyst";
 
@@ -53,15 +58,15 @@ export function getRouteMetadata(locale: Locale, path: string): Metadata {
     description: copy.description,
     alternates: {
       canonical: localizedPath,
-      languages: { en: locale === "en" ? localizedPath : alternatePath, "pt-BR": locale === "pt-br" ? localizedPath : alternatePath, "x-default": locale === "en" ? localizedPath : alternatePath },
+    languages: { en: locale === "en" ? localizedPath : path, "pt-BR": locale === "pt-br" ? localizedPath : `/pt-br${path === "/" ? "" : path}`, es: locale === "es" ? localizedPath : `/es${path === "/" ? "" : path}`, "x-default": path },
     },
     openGraph: {
       title: copy.title,
       description: copy.description,
       url: localizedPath,
       siteName: "Jonatha Teixeira Portfolio",
-      locale: locale === "pt-br" ? "pt_BR" : "en_GB",
-      alternateLocale: [locale === "pt-br" ? "en_GB" : "pt_BR"],
+      locale: locale === "pt-br" ? "pt_BR" : locale === "es" ? "es_ES" : "en_GB",
+      alternateLocale: ["en_GB", "pt_BR", "es_ES"].filter((item) => item !== (locale === "pt-br" ? "pt_BR" : locale === "es" ? "es_ES" : "en_GB")),
       type: "website",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: imageAlt }],
     },
@@ -71,13 +76,12 @@ export function getRouteMetadata(locale: Locale, path: string): Metadata {
 
 export function getProjectMetadata(locale: Locale, slug: string, title: string, description: string, image: string): Metadata {
   const path = `/work/${slug}`;
-  const localizedPath = locale === "pt-br" ? `/pt-br${path}` : path;
-  const alternatePath = locale === "pt-br" ? path : `/pt-br${path}`;
+  const localizedPath = locale === "pt-br" ? `/pt-br${path}` : locale === "es" ? `/es${path}` : path;
   return {
     title,
     description,
-    alternates: { canonical: localizedPath, languages: { en: locale === "en" ? localizedPath : alternatePath, "pt-BR": locale === "pt-br" ? localizedPath : alternatePath, "x-default": locale === "en" ? localizedPath : alternatePath } },
-    openGraph: { title, description, url: localizedPath, siteName: "Jonatha Teixeira Portfolio", locale: locale === "pt-br" ? "pt_BR" : "en_GB", alternateLocale: [locale === "pt-br" ? "en_GB" : "pt_BR"], type: "article", images: [{ url: image, width: 1200, height: 630, alt: title }] },
+    alternates: { canonical: localizedPath, languages: { en: path, "pt-BR": `/pt-br${path}`, es: `/es${path}`, "x-default": path } },
+    openGraph: { title, description, url: localizedPath, siteName: "Jonatha Teixeira Portfolio", locale: locale === "pt-br" ? "pt_BR" : locale === "es" ? "es_ES" : "en_GB", alternateLocale: ["en_GB", "pt_BR", "es_ES"].filter((item) => item !== (locale === "pt-br" ? "pt_BR" : locale === "es" ? "es_ES" : "en_GB")), type: "article", images: [{ url: image, width: 1200, height: 630, alt: title }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

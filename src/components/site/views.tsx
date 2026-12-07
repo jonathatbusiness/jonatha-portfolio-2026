@@ -11,7 +11,7 @@ import {
   FiTool,
   FiZap,
 } from "react-icons/fi";
-import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import {
   areaColors,
   featuredProjectSlugs,
@@ -454,7 +454,7 @@ export function HomeView({ locale }: Readonly<{ locale: Locale }>) {
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/75">
               {content.home.contact.text}
             </p>
-            <div className="mt-10 grid min-w-0 gap-3 lg:grid-cols-3">
+            <div className="mt-10 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ContactLink
                 icon={<FaWhatsapp />}
                 label="WhatsApp"
@@ -473,6 +473,7 @@ export function HomeView({ locale }: Readonly<{ locale: Locale }>) {
                 value="jonatha-l-teixeira-jlt"
                 href="https://www.linkedin.com/in/jonatha-l-teixeira-jlt/"
               />
+              <ContactLink icon={<FaGithub />} label="GitHub" value="jonathatbusiness" href="https://github.com/jonathatbusiness/" />
             </div>
           </div>
         </Container>
@@ -776,7 +777,7 @@ export function ContactView({ locale }: Readonly<{ locale: Locale }>) {
     <PageFrame locale={locale} path="/contact">
       <PageHero locale={locale} page={page} />
       <Section>
-        <Container className="grid gap-4 md:grid-cols-3">
+        <Container className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ContactLink
             icon={<FaWhatsapp />}
             label="WhatsApp"
@@ -798,6 +799,7 @@ export function ContactView({ locale }: Readonly<{ locale: Locale }>) {
             href="https://www.linkedin.com/in/jonatha-l-teixeira-jlt/"
             dark={false}
           />
+          <ContactLink icon={<FaGithub />} label="GitHub" value="jonathatbusiness" href="https://github.com/jonathatbusiness/" dark={false} />
         </Container>
       </Section>
     </PageFrame>
