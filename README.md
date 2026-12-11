@@ -1,6 +1,6 @@
 # Jonatha Portfolio 2026
 
-Personal portfolio website for Jonatha Teixeira, built to present work across Instructional Design, Visual Design, and Digital Products.
+Bilingual professional portfolio of Jonatha L Teixeira, Business Analyst working across digital transformation, organisational change management and process improvement — presenting case studies for international recruiters, structured around business problems, processes and outcomes, with instructional and visual design as complementary strengths.
 
 The site is bilingual, with English as the default language and Brazilian Portuguese available under `/pt-br`.
 
