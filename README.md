@@ -71,3 +71,18 @@ Project media slots are prepared for real assets under `public/images/projects`,
 - Keep English as the default language.
 - Keep Brazilian Portuguese routes under `/pt-br`.
 - Do not publish unconfirmed metrics, clients, responsibilities, or results.
+
+## Business analysis positioning
+
+This portfolio presents Jonatha L Teixeira's work as a Business Analyst in digital transformation, organisational change management and process improvement. Case studies are structured around the business problem, the process or user journey involved, the requirements and business rules behind the solution, and the outcome — with technical implementation shown as a differentiator rather than the headline.
+
+The site is bilingual (English by default, Brazilian Portuguese under `/pt-br`) so that international recruiters and Brazilian stakeholders can each read the same evidence in their own language. Content follows an honesty rule already documented above: no unconfirmed metrics, clients, responsibilities or results are published.
+
+Live site: https://jonatha-teixeira-portfolio.vercel.app/
+
+## Author
+
+Jonatha L Teixeira — Business Analyst working in digital transformation, organisational change management and process improvement.
+
+- Portfolio: https://jonatha-teixeira-portfolio.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/jonatha-l-teixeira-jlt/
